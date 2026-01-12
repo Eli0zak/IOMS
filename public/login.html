@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IOMS - نظام إدارة العمليات الفورية - تسجيل الدخول">
+  <title>تسجيل الدخول - IOMS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-lg);
+      position: relative;
+    }
+
+    /* Enhanced animated background for login */
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(240, 147, 251, 0.2) 0%, transparent 50%);
+      animation: gradientShift 15s ease infinite;
+      z-index: -1;
+    }
+
+    .login-card {
+      max-width: 480px;
+      width: 100%;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .login-logo {
+      font-size: 5rem;
+      margin-bottom: var(--spacing-lg);
+      animation: bounceIn 1s ease-out, float 3s ease-in-out infinite 1s;
+      display: inline-block;
+      filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.5));
+    }
+
+    .login-title {
+      font-size: var(--font-size-4xl);
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--spacing-md);
+      letter-spacing: -1px;
+    }
+
+    .login-subtitle {
+      color: var(--text-secondary);
+      font-size: var(--font-size-lg);
+      font-weight: 500;
+    }
+
+    .login-form {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    /* Enhanced form inputs */
+    .login-form .form-group {
+      position: relative;
+    }
+
+    .login-form .form-input {
+      transition: all var(--transition-base);
+      padding-right: 3rem;
+    }
+
+    .login-form .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 3px var(--border-color-focus),
+        var(--shadow-lg);
+    }
+
+    /* Input icons */
+    .login-form .form-group::before {
+      content: attr(data-icon);
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: all var(--transition-base);
+      margin-top: 1.5rem;
+    }
+
+    .login-form .form-group:focus-within::before {
+      color: var(--text-primary);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .login-footer {
+      text-align: center;
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: var(--font-size-sm);
+    }
+
+    /* Enhanced demo credentials */
+    .demo-credentials {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.05) 100%);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .demo-credentials h4 {
+      font-size: var(--font-size-base);
+      color: #a5b4fc;
+      margin-bottom: var(--spacing-md);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .demo-credentials p {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-sm);
+      font-family: 'Courier New', monospace;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-base);
+    }
+
+    .demo-credentials p:hover {
+      background: rgba(102, 126, 234, 0.2);
+      transform: translateX(-4px);
+    }
+
+    /* Enhanced error message */
+    .error-message {
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.15) 0%, rgba(238, 90, 111, 0.1) 100%);
+      border: 1px solid rgba(255, 107, 107, 0.4);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md) var(--spacing-lg);
+      color: #fca5a5;
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--spacing-lg);
+      display: none;
+      font-weight: 500;
+    }
+
+    .error-message.show {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      animation: shake 0.5s ease-out, fadeIn 0.3s ease-out;
+    }
+
+    .error-message::before {
+      content: '⚠️';
+      font-size: 1.25rem;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="glass-card login-card">
+      <div class="login-header">
+        <div class="login-logo">📊</div>
+        <h1 class="login-title">IOMS</h1>
+        <p class="login-subtitle">نظام إدارة العمليات الفورية</p>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group" data-icon="👤">
+          <label for="username" class="form-label">اسم المستخدم</label>
+          <input type="text" id="username" class="form-input" placeholder="أدخل اسم المستخدم" required
+            autocomplete="username">
+        </div>
+
+        <div class="form-group" data-icon="🔒">
+          <label for="password" class="form-label">كلمة المرور</label>
+          <input type="password" id="password" class="form-input" placeholder="أدخل كلمة المرور" required
+            autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg animate-pulse" style="width: 100%;">
+          <span id="login-btn-text">تسجيل الدخول</span>
+          <span id="login-spinner" class="hidden">
+            <div class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></div>
+          </span>
+        </button>
+      </form>
+
+      <div class="demo-credentials">
+        <h4>🔑 بيانات الدخول التجريبية</h4>
+        <p><strong>مسؤول:</strong> admin / password123</p>
+        <p><strong>وكيل (معتز):</strong> معتز / password123</p>
+        <p><strong>وكيل (سارة):</strong> سارة / password123</p>
+        <p><strong>وكيل (أحمد):</strong> أحمد / password123</p>
+      </div>
+
+      <div class="login-footer">
+        <p>© 2025 نظام إدارة العمليات الفورية</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (api.token) {
+      api.getCurrentUser()
+        .then(user => {
+          window.location.href = user.role === 'Admin' ? '/admin.html' : '/dashboard.html';
+        })
+        .catch(() => {
+          api.clearToken();
+        });
+    }
+
+    const loginForm = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorMessage = document.getElementById('error-message');
+    const loginBtnText = document.getElementById('login-btn-text');
+    const loginSpinner = document.getElementById('login-spinner');
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.classList.add('show');
+    }
+
+    function hideError() {
+      errorMessage.classList.remove('show');
+    }
+
+    function setLoading(loading) {
+      if (loading) {
+        loginBtnText.classList.add('hidden');
+        loginSpinner.classList.remove('hidden');
+        loginForm.querySelector('button').disabled = true;
+      } else {
+        loginBtnText.classList.remove('hidden');
+        loginSpinner.classList.add('hidden');
+        loginForm.querySelector('button').disabled = false;
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showError('الرجاء إدخال اسم المستخدم وكلمة المرور');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const data = await api.login(username, password);
+
+        // Show success notification
+        showNotification(`مرحباً بك، ${data.user.username}!`, 'success');
+
+        // Redirect based on role
+        setTimeout(() => {
+          window.location.href = data.user.role === 'Admin' ? '/admin.html' : '/dashboard.html';
+        }, 500);
+
+      } catch (error) {
+        showError(error.message || 'فشل تسجيل الدخول. الرجاء التحقق من بيانات الاعتماد.');
+        setLoading(false);
+      }
+    });
+
+    // Auto-focus username field
+    usernameInput.focus();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجدول الأسبوعي - IOMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/advanced-features.css">
+    <style>
+        .weekly-schedule {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .day-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .day-name {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .day-count {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 700;
+        }
+
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .session-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .session-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .session-time {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .session-group {
+            font-size: var(--font-size-md);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-primary);
+        }
+
+        .session-details {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .empty-day {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <span class="navbar-brand-icon">📊</span>
+                    <span>IOMS</span>
+                </div>
+
+                <ul class="navbar-menu">
+                    <li><a href="dashboard.html" class="navbar-link">لوحة التحكم</a></li>
+                    <li><a href="my-groups.html" class="navbar-link">مجموعاتي</a></li>
+                    <li><a href="weekly-schedule.html" class="navbar-link active">الجدول الأسبوعي</a></li>
+                    <li>
+                        <button class="btn btn-icon" onclick="searchManager.showSearchModal()" title="بحث (Ctrl+K)">
+                            🔍
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.toggleTheme()"
+                            title="تبديل الوضع (Ctrl+Shift+D)">
+                            🌓
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.showCustomizationPanel()"
+                            title="تخصيص (Ctrl+Shift+P)">
+                            ⚙️
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Agent</div>
+                        <div class="user-role" id="user-role">وكيل</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="api.logout()" style="margin-right: 1rem;">
+                        تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="admin-header">
+                <h1>📅 الجدول الأسبوعي</h1>
+                <p class="text-secondary">عرض جميع مجموعاتك مقسمة حسب أيام الأسبوع</p>
+            </div>
+
+            <!-- Weekly Schedule -->
+            <div id="weekly-schedule-container" class="weekly-schedule">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/search-manager.js"></script>
+    <script src="js/keyboard-shortcuts.js"></script>
+    <script src="js/undo-redo-manager.js"></script>
+    <script src="js/drag-drop-manager.js"></script>
+    <script src="js/weekly-schedule.js"></script>
+</body>
+
+</html>

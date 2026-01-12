@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IOMS - لوحة تحكم الوكيل - إدارة العمليات اليومية">
+    <title>لوحة التحكم - IOMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/advanced-features.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- شريط التنقل -->
+        <nav class="navbar">
+            <div class="container navbar-content">
+                <a href="/dashboard.html" class="navbar-brand">
+                    <span class="navbar-brand-icon">📊</span>
+                    <span>IOMS</span>
+                </a>
+
+                <ul class="navbar-menu">
+                    <li><a href="/dashboard.html" class="navbar-link active">لوحة التحكم</a></li>
+                    <li><a href="/my-groups.html" class="navbar-link">مجموعاتي</a></li>
+                    <li><a href="/weekly-schedule.html" class="navbar-link">الجدول الأسبوعي</a></li>
+                    <li>
+                        <button class="btn btn-icon" onclick="searchManager.showSearchModal()" title="بحث (Ctrl+K)">
+                            🔍
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.toggleTheme()"
+                            title="تبديل الوضع (Ctrl+Shift+D)">
+                            🌓
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.showCustomizationPanel()"
+                            title="تخصيص (Ctrl+Shift+P)">
+                            ⚙️
+                        </button>
+                    </li>
+                    <li>
+                        <div class="user-info">
+                            <div class="user-avatar" id="user-avatar"></div>
+                            <div>
+                                <div class="user-name" id="user-name"></div>
+                                <div class="user-role" id="user-role"></div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><button class="btn btn-secondary btn-sm" onclick="api.logout()">تسجيل الخروج</button></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <div class="container">
+                <!-- رأس الصفحة -->
+                <div class="admin-header">
+                    <h1>🏠 لوحة تحكم الوكيل</h1>
+                    <p class="text-secondary">مركز قيادة العمليات المركزي الخاص بك</p>
+                </div>
+
+                <!-- شبكة لوحة التحكم -->
+                <div class="dashboard-grid">
+                    <!-- المنطقة أ: المهام الإدارية -->
+                    <div class="zone-card zone-admin-tasks animate-fade-in">
+                        <div class="zone-header">
+                            <h2 class="zone-title">
+                                <span class="zone-icon">🎯</span>
+                                المهام الإدارية
+                            </h2>
+                            <span class="zone-count" id="admin-tasks-count">0</span>
+                        </div>
+                        <div id="admin-tasks-container" class="task-list">
+                            <!-- سيتم تحميل المهام هنا -->
+                        </div>
+                    </div>
+
+                    <!-- المنطقة ب: عمليات اليوم -->
+                    <div class="zone-card zone-today animate-fade-in" style="animation-delay: 0.1s;">
+                        <div class="zone-header">
+                            <h2 class="zone-title">
+                                <span class="zone-icon">📅</span>
+                                عمليات اليوم
+                            </h2>
+                            <span class="zone-count" id="today-sessions-count">0</span>
+                        </div>
+                        <div id="today-sessions-container" class="session-list">
+                            <!-- سيتم تحميل جلسات اليوم هنا -->
+                        </div>
+                    </div>
+
+                    <!-- المنطقة ج: الإغلاقات المعلقة - محسنة -->
+                    <div class="zone-card zone-pending animate-fade-in" style="animation-delay: 0.2s;">
+                        <div class="zone-header">
+                            <h2 class="zone-title">
+                                <span class="zone-icon">⏰</span>
+                                المهام المعلقة من أمس
+                            </h2>
+                            <span class="zone-count badge-warning" id="pending-count">0</span>
+                        </div>
+                        <div id="pending-closures-list" class="pending-list">
+                            <!-- Pending items will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- سجل النشاطات (Session History) -->
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-header bg-white py-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 text-primary">
+                                    <i class="bi bi-clock-history me-2"></i> سجل الجلسات المغلقة
+                                </h5>
+                                <button class="btn btn-sm btn-outline-primary" onclick="loadActivityHistory()">
+                                    <i class="bi bi-arrow-clockwise"></i> تحديث
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" id="history-table">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>التاريخ</th>
+                                            <th>المجموعة</th>
+                                            <th>النوع</th>
+                                            <th class="text-center">الحضور</th>
+                                            <th class="text-center">المستحقات</th>
+                                            <th class="text-center">قائمة التحقق</th>
+                                            <th>ملاحظات</th>
+                                            <th>وقت الإغلاق</th>
+                                            <th style="width: 50px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-list">
+                                        <!-- History items loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </main>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/theme-manager.js"></script>
+    <script src="/js/search-manager.js"></script>
+    <script src="/js/keyboard-shortcuts.js"></script>
+    <script src="/js/undo-redo-manager.js"></script>
+    <script src="/js/drag-drop-manager.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>

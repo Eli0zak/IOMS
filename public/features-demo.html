@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOMS - عرض الميزات المتقدمة</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/advanced-features.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .demo-header {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border-radius: var(--radius-xl);
+            margin-bottom: 2rem;
+        }
+
+        .demo-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+        }
+
+        .toolbar button {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toolbar button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .demo-section {
+            background: var(--color-surface);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .demo-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .demo-section h3 {
+            margin: 1.5rem 0 1rem 0;
+            color: var(--color-text);
+        }
+
+        .upload-demo {
+            border: 3px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            background: var(--color-background);
+            transition: all 0.3s ease;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .upload-demo.drag-over {
+            border-color: var(--color-primary);
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .sortable-demo {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sortable-item {
+            background: var(--color-background);
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: move;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-border);
+        }
+
+        .sortable-item:hover {
+            border-color: var(--color-primary);
+            transform: translateX(-4px);
+        }
+
+        .drag-handle {
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            cursor: grab;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .form-demo {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-background);
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .undo-toolbar {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--color-background);
+            border-radius: var(--radius-md);
+        }
+
+        .undo-toolbar button {
+            padding: 0.5rem 1rem;
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .undo-toolbar button:hover:not(:disabled) {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .undo-toolbar button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--color-background);
+            border: 2px solid var(--color-border);
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .image-info {
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .image-name {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remove-preview {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: var(--color-error);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-card {
+            background: var(--color-background);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .feature-description {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .shortcut-hint {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-family: monospace;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .demo-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .toolbar {
+                flex-direction: column;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo-container">
+        <!-- Header -->
+        <div class="demo-header">
+            <h1>🚀 عرض الميزات المتقدمة</h1>
+            <p>نظام IOMS مع جميع الميزات الجديدة</p>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button onclick="themeManager.showCustomizationPanel()">
+                ⚙️ تخصيص الواجهة
+                <span class="shortcut-hint">Ctrl+Shift+P</span>
+            </button>
+            <button onclick="searchManager.showSearchModal()">
+                🔍 بحث متقدم
+                <span class="shortcut-hint">Ctrl+K</span>
+            </button>
+            <button onclick="keyboardShortcuts.showShortcutsPanel()">
+                ⌨️ الاختصارات
+                <span class="shortcut-hint">Ctrl+Shift+H</span>
+            </button>
+            <button onclick="themeManager.toggleTheme()">
+                🌓 تبديل الوضع
+                <span class="shortcut-hint">Ctrl+Shift+D</span>
+            </button>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="demo-section">
+            <h2>✨ نظرة عامة على الميزات</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">نظام الثيمات</div>
+                    <div class="feature-description">
+                        5 ثيمات جاهزة مع إمكانية التخصيص الكامل وحفظ التفضيلات
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">البحث المتقدم</div>
+                    <div class="feature-description">
+                        بحث شامل مع فلاتر وحفظ عمليات البحث المفضلة
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⌨️</div>
+                    <div class="feature-title">اختصارات المفاتيح</div>
+                    <div class="feature-description">
+                        أكثر من 15 اختصار مع إمكانية إضافة اختصارات مخصصة
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">↩️</div>
+                    <div class="feature-title">التراجع والإعادة</div>
+                    <div class="feature-description">
+                        تتبع كامل للتغييرات مع إمكانية التراجع عن آخر 50 إجراء
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <div class="feature-title">السحب والإفلات</div>
+                    <div class="feature-description">
+                        رفع الملفات وإعادة ترتيب العناصر بسهولة
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">تجاوب كامل</div>
+                    <div class="feature-description">
+                        واجهة محسّنة لجميع الأجهزة والشاشات
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Demo -->
+        <div class="demo-section">
+            <h2>📁 السحب والإفلات - رفع الملفات</h2>
+            <p>اسحب الملفات إلى المنطقة أدناه أو انقر لاختيارها</p>
+
+            <div id="upload-area" class="upload-demo">
+                <div class="upload-icon">📁</div>
+                <h3>اسحب الملفات هنا</h3>
+                <p>أو انقر لاختيار الملفات</p>
+                <small>يدعم: الصور (JPG, PNG, GIF) - حتى 10MB</small>
+            </div>
+
+            <div id="preview-container" class="preview-container"></div>
+        </div>
+
+        <!-- Sortable Demo -->
+        <div class="demo-section">
+            <h2>🔄 السحب والإفلات - إعادة الترتيب</h2>
+            <p>اسحب العناصر لإعادة ترتيبها</p>
+
+            <ul id="sortable-list" class="sortable-demo">
+                <li class="sortable-item" data-id="1">
+                    <span class="drag-handle">☰</span>
+                    <span>📚 مجموعة JavaScript المتقدمة</span>
+                </li>
+                <li class="sortable-item" data-id="2">
+                    <span class="drag-handle">☰</span>
+                    <span>🎨 مجموعة تصميم الواجهات</span>
+                </li>
+                <li class="sortable-item" data-id="3">
+                    <span class="drag-handle">☰</span>
+                    <span>🗄️ مجموعة قواعد البيانات</span>
+                </li>
+                <li class="sortable-item" data-id="4">
+                    <span class="drag-handle">☰</span>
+                    <span>🔐 مجموعة الأمان والحماية</span>
+                </li>
+                <li class="sortable-item" data-id="5">
+                    <span class="drag-handle">☰</span>
+                    <span>🚀 مجموعة تحسين الأداء</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Undo/Redo Demo -->
+        <div class="demo-section">
+            <h2>↩️ التراجع والإعادة</h2>
+            <p>جرب تعديل الحقول أدناه ثم استخدم أزرار التراجع/الإعادة</p>
+
+            <div class="form-demo">
+                <div class="form-group">
+                    <label>العنوان:</label>
+                    <input type="text" name="title" placeholder="أدخل العنوان...">
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف:</label>
+                    <textarea name="description" rows="4" placeholder="أدخل الوصف..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>الفئة:</label>
+                    <select name="category">
+                        <option value="">اختر الفئة...</option>
+                        <option value="programming">برمجة</option>
+                        <option value="design">تصميم</option>
+                        <option value="database">قواعد بيانات</option>
+                        <option value="security">أمان</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="undo-toolbar">
+                <button onclick="undoRedoManager.undo()" data-action="undo">
+                    ↩️ تراجع (Ctrl+Z)
+                </button>
+                <button onclick="undoRedoManager.redo()" data-action="redo">
+                    ↪️ إعادة (Ctrl+Y)
+                </button>
+                <button onclick="undoRedoManager.showHistory()">
+                    📜 عرض السجل
+                </button>
+                <button onclick="undoRedoManager.clear()">
+                    🗑️ مسح السجل
+                </button>
+                <span class="undo-counter" style="margin-right: auto; padding: 0.5rem;">
+                    السجل: <strong>0/0</strong>
+                </span>
+            </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="demo-section">
+            <h2>💡 نصائح سريعة</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                    ⌨️ اضغط <kbd>Ctrl+K</kbd> في أي وقت لفتح البحث المتقدم
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                    🌓 اضغط <kbd>Ctrl+Shift+D</kbd> للتبديل بين الوضع الفاتح والداكن
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                    ⚙️ اضغط <kbd>Ctrl+Shift+P</kbd> لفتح لوحة التخصيص
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                    ↩️ اضغط <kbd>Ctrl+Z</kbd> للتراجع و <kbd>Ctrl+Y</kbd> للإعادة
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                    ⌨️ اضغط <kbd>Ctrl+Shift+H</kbd> لعرض جميع الاختصارات
+                </li>
+                <li style="padding: 0.5rem 0;">
+                    📁 اسحب الملفات من أي مكان على الصفحة لرفعها
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/theme-manager.js"></script>
+    <script src="/js/search-manager.js"></script>
+    <script src="/js/keyboard-shortcuts.js"></script>
+    <script src="/js/undo-redo-manager.js"></script>
+    <script src="/js/drag-drop-manager.js"></script>
+
+    <script>
+        // تهيئة منطقة رفع الملفات
+        dragDropManager.registerDropZone('#upload-area', (files) => {
+            console.log('Files uploaded:', files);
+            dragDropManager.previewImages(files, '#preview-container');
+
+            // محاكاة الرفع
+            setTimeout(() => {
+                alert(`تم رفع ${files.length} ملف(ات) بنجاح! ✅`);
+            }, 500);
+        }, {
+            accept: 'image/*',
+            multiple: true,
+            maxSize: 10 * 1024 * 1024,
+            showButton: true
+        });
+
+        // تهيئة القائمة القابلة للترتيب
+        dragDropManager.registerSortable('#sortable-list', (newOrder) => {
+            console.log('New order:', newOrder);
+
+            // عرض الترتيب الجديد
+            const orderText = newOrder.map((item, index) =>
+                `${index + 1}. ${item.element.textContent.trim()}`
+            ).join('\n');
+
+            console.log('الترتيب الجديد:\n' + orderText);
+        }, {
+            items: '.sortable-item',
+            handle: '.drag-handle'
+        });
+
+        // تحديث عداد التراجع/الإعادة
+        function updateUndoCounter() {
+            const counter = document.querySelector('.undo-counter strong');
+            if (counter && undoRedoManager) {
+                counter.textContent = `${undoRedoManager.currentIndex + 1}/${undoRedoManager.history.length}`;
+            }
+        }
+
+        // تحديث العداد كل ثانية
+        setInterval(updateUndoCounter, 1000);
+
+        // إضافة بيانات تجريبية للبحث
+        setTimeout(() => {
+            const demoData = [
+                {
+                    type: 'group',
+                    id: 1,
+                    title: 'مجموعة JavaScript المتقدمة',
+                    description: 'تعلم JavaScript من الصفر حتى الاحتراف',
+                    tags: ['برمجة', 'JavaScript', 'نشط'],
+                    data: {}
+                },
+                {
+                    type: 'group',
+                    id: 2,
+                    title: 'مجموعة تصميم الواجهات',
+                    description: 'تصميم واجهات مستخدم احترافية',
+                    tags: ['تصميم', 'UI/UX', 'نشط'],
+                    data: {}
+                },
+                {
+                    type: 'schedule',
+                    id: 1,
+                    title: 'جلسة JavaScript - الأحد',
+                    description: 'الأحد - 10:00 صباحاً',
+                    tags: ['جدول', 'الأحد'],
+                    data: {}
+                }
+            ];
+
+            if (searchManager) {
+                searchManager.searchableData.push(...demoData);
+            }
+        }, 1000);
+
+        // رسالة ترحيب
+        console.log('%c🚀 مرحباً بك في عرض الميزات المتقدمة!', 'font-size: 20px; color: #4F46E5; font-weight: bold;');
+        console.log('%cجرب الاختصارات التالية:', 'font-size: 14px; color: #6B7280;');
+        console.log('Ctrl+K - البحث المتقدم');
+        console.log('Ctrl+Shift+D - تبديل الوضع الداكن');
+        console.log('Ctrl+Shift+P - لوحة التخصيص');
+        console.log('Ctrl+Shift+H - عرض الاختصارات');
+        console.log('Ctrl+Z - تراجع');
+        console.log('Ctrl+Y - إعادة');
+    </script>
+</body>
+
+</html>

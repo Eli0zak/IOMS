@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="لوحة تحكم IOMS - إدارة المجموعات والوكلاء والعمليات">
+    <title>لوحة التحكم - IOMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/advanced-features.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container navbar-content">
+                <a href="/admin.html" class="navbar-brand">
+                    <span class="navbar-brand-icon">📊</span>
+                    <span>IOMS</span>
+                </a>
+
+                <ul class="navbar-menu">
+                    <li><a href="/admin.html" class="navbar-link active">لوحة التحكم</a></li>
+                    <li>
+                        <button class="btn btn-icon" onclick="searchManager.showSearchModal()" title="بحث (Ctrl+K)">
+                            🔍
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.toggleTheme()"
+                            title="تبديل الوضع (Ctrl+Shift+D)">
+                            🌓
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.showCustomizationPanel()"
+                            title="تخصيص (Ctrl+Shift+P)">
+                            ⚙️
+                        </button>
+                    </li>
+                    <li>
+                        <div class="user-info">
+                            <div class="user-avatar" id="user-avatar"></div>
+                            <div>
+                                <div class="user-name" id="user-name"></div>
+                                <div class="user-role" id="user-role"></div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><button class="btn btn-secondary btn-sm" onclick="api.logout()">تسجيل الخروج</button></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="admin-header">
+                    <h1>⚙️ لوحة التحكم</h1>
+                    <p class="text-secondary">إدارة المجموعات والوكلاء والمهام وعرض تقارير الأداء</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="overview" onclick="switchTab('overview')">
+                        📊 نظرة عامة
+                    </button>
+                    <button class="admin-tab" data-tab="groups" onclick="switchTab('groups')">
+                        👥 المجموعات
+                    </button>
+                    <button class="admin-tab" data-tab="tasks" onclick="switchTab('tasks')">
+                        🎯 المهام
+                    </button>
+                    <button class="admin-tab" data-tab="reports" onclick="switchTab('reports')">
+                        📈 التقارير
+                    </button>
+                    <button class="admin-tab" data-tab="daily-reports" onclick="switchTab('daily-reports')">
+                        📅 التقارير اليومية
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="tab-content">
+                    <!-- Overview Tab -->
+                    <div id="overview-tab" class="tab-pane active">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-card-icon primary">
+                                        <span>👥</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card-value" id="stat-total-groups">0</div>
+                                <div class="stat-card-label">المجموعات النشطة</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-card-icon success">
+                                        <span>👤</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card-value" id="stat-total-agents">0</div>
+                                <div class="stat-card-label">الوكلاء النشطين</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-card-icon warning">
+                                        <span>🎯</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card-value" id="stat-pending-tasks">0</div>
+                                <div class="stat-card-label">المهام المعلقة</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-card-icon danger">
+                                        <span>⏳</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card-value" id="stat-pending-closures">0</div>
+                                <div class="stat-card-label">الجلسات غير المغلقة</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2 mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">📅 جلسات اليوم</h3>
+                                </div>
+                                <div class="card-body" id="overview-today-sessions">
+                                    <!-- Content loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">⚠️ التنبيهات الأخيرة</h3>
+                                </div>
+                                <div class="card-body" id="overview-alerts">
+                                    <!-- Content loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Groups Tab -->
+                    <div id="groups-tab" class="tab-pane hidden">
+                        <div class="flex-between mb-3">
+                            <h2>إدارة المجموعات</h2>
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary" onclick="exportGroupsExcel()" title="تصدير إلى Excel">
+                                    📥 تصدير
+                                </button>
+                                <button class="btn btn-secondary" onclick="importGroupsExcel()"
+                                    title="استيراد من Excel">
+                                    📤 استيراد
+                                </button>
+                                <button class="btn btn-primary" onclick="openGroupModal()">
+                                    ➕ إضافة مجموعة جديدة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="table" id="groups-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم المجموعة</th>
+                                        <th>المسار</th>
+                                        <th>الجولة</th>
+                                        <th>النظام</th>
+                                        <th>الوكيل</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="groups-table-body">
+                                    <!-- Content loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Tab -->
+                    <div id="tasks-tab" class="tab-pane hidden">
+                        <div class="flex-between mb-3">
+                            <h2>إدارة المهام</h2>
+                            <button class="btn btn-primary" onclick="openTaskModal()">
+                                ➕ إضافة مهمة جديدة
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="table" id="tasks-table">
+                                <thead>
+                                    <tr>
+                                        <th>الوصف</th>
+                                        <th>مُسند إلى</th>
+                                        <th>الأولوية</th>
+                                        <th>الحالة</th>
+                                        <th>تاريخ الإنشاء</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasks-table-body">
+                                    <!-- Content loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="reports-tab" class="tab-pane hidden">
+                        <h2 class="mb-3">الأداء والتحليلات</h2>
+
+                        <div class="grid grid-3 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">📊 التزام الوكلاء</h3>
+                                </div>
+                                <div class="card-body" id="adherence-report">
+                                    <!-- Content loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">📹 تأخير الرفع</h3>
+                                </div>
+                                <div class="card-body" id="upload-lag-report">
+                                    <!-- Content loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">💰 قائمة المراقبة المالية</h3>
+                                </div>
+                                <div class="card-body" id="financial-report">
+                                    <!-- Content loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Reports Tab -->
+                    <div id="daily-reports-tab" class="tab-pane hidden">
+                        <h2 class="mb-3">📅 التقارير اليومية - أرشيف النشاطات</h2>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h3 class="card-title">اختر التاريخ</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; gap: var(--spacing-md); align-items: end; flex-wrap: wrap;">
+                                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                                        <label for="report-date" class="form-label">التاريخ</label>
+                                        <input type="date" id="report-date" class="form-input" />
+                                    </div>
+                                    <button class="btn btn-primary" onclick="loadDailyReport()">
+                                        🔍 عرض التقرير
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="loadTodayReport()">
+                                        📅 تقرير اليوم
+                                    </button>
+                                </div>
+
+                                <div id="quick-dates"
+                                    style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm); flex-wrap: wrap;">
+                                    <!-- سيتم ملؤها ديناميكياً -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="daily-report-content">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📅</div>
+                                <div class="empty-state-text">اختر تاريخاً لعرض التقرير</div>
+                                <div class="empty-state-subtext">يمكنك اختيار أي تاريخ من الأعلى</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/lib/xlsx.full.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/theme-manager.js"></script>
+    <script src="/js/search-manager.js"></script>
+    <script src="/js/keyboard-shortcuts.js"></script>
+    <script src="/js/undo-redo-manager.js"></script>
+    <script src="/js/drag-drop-manager.js"></script>
+    <script src="/js/zoom-conflict-ui.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

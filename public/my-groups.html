@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعاتي - IOMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/advanced-features.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <span class="navbar-brand-icon">📊</span>
+                    <span>IOMS</span>
+                </div>
+
+                <ul class="navbar-menu">
+                    <li><a href="dashboard.html" class="navbar-link">لوحة التحكم</a></li>
+                    <li><a href="my-groups.html" class="navbar-link active">مجموعاتي</a></li>
+                    <li><a href="weekly-schedule.html" class="navbar-link">الجدول الأسبوعي</a></li>
+                    <li>
+                        <button class="btn btn-icon" onclick="searchManager.showSearchModal()" title="بحث (Ctrl+K)">
+                            🔍
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.toggleTheme()"
+                            title="تبديل الوضع (Ctrl+Shift+D)">
+                            🌓
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn btn-icon" onclick="themeManager.showCustomizationPanel()"
+                            title="تخصيص (Ctrl+Shift+P)">
+                            ⚙️
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Agent</div>
+                        <div class="user-role" id="user-role">وكيل</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="api.logout()" style="margin-right: 1rem;">
+                        تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="admin-header">
+                <h1>📚 مجموعاتي</h1>
+                <p class="text-secondary">إدارة المجموعات والمواعيد الخاصة بك</p>
+            </div>
+
+            <!-- Groups Grid -->
+            <div id="groups-container" class="grid grid-2">
+                <!-- Groups will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/search-manager.js"></script>
+    <script src="js/keyboard-shortcuts.js"></script>
+    <script src="js/undo-redo-manager.js"></script>
+    <script src="js/drag-drop-manager.js"></script>
+    <script src="js/zoom-conflict-ui.js"></script>
+    <script src="js/my-groups.js"></script>
+</body>
+
+</html>
